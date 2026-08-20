@@ -1,0 +1,158 @@
+.progress {
+  width: min(100%, 42rem);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.step {
+  min-width: 0;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: #61717b;
+  font-size: .8rem;
+  font-weight: 680;
+  line-height: 1;
+  transition: color 180ms ease;
+}
+
+.step:last-child {
+  flex: 0 0 auto;
+}
+
+.step:not(:last-child)::after {
+  content: "";
+  min-width: 1.25rem;
+  height: 1px;
+  flex: 1 1 auto;
+  margin-inline: .7rem;
+  background: #c8d0d4;
+  transition: background-color 220ms ease;
+}
+
+.marker {
+  position: relative;
+  z-index: 1;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 1.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b8c3c9;
+  border-radius: 50%;
+  color: #61717b;
+  background: #f4f6f7;
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.marker svg {
+  width: .72rem;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+.current {
+  color: #101c24;
+}
+
+.current .marker {
+  color: #fff;
+  border-color: #101c24;
+  background: #101c24;
+  transform: scale(1.04);
+}
+
+.current .marker::after {
+  content: "";
+  position: absolute;
+  inset: -.3rem;
+  border: 1px solid rgba(232, 87, 56, .34);
+  border-radius: inherit;
+}
+
+.complete {
+  color: #315f50;
+}
+
+.complete .marker {
+  color: #fff;
+  border-color: #2f7a63;
+  background: #2f7a63;
+}
+
+.complete::after {
+  background: #6ba48f !important;
+}
+
+@media (max-width: 580px) {
+  .progress {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .progress::before,
+  .progress::after {
+    content: "";
+    position: absolute;
+    top: .875rem;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: #c8d0d4;
+  }
+
+  .progress::after {
+    right: auto;
+    background: #6ba48f;
+    transition: width 220ms ease;
+  }
+
+  .progress[data-current-step="1"]::after { width: 0; }
+  .progress[data-current-step="2"]::after { width: 25%; }
+  .progress[data-current-step="3"]::after { width: 50%; }
+  .progress[data-current-step="4"]::after { width: 75%; }
+
+  .step,
+  .step:last-child {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: .48rem;
+  }
+
+  .step:not(:last-child)::after {
+    display: none;
+  }
+
+  .marker {
+    background: #f4f6f7;
+  }
+
+  .label {
+    font-size: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .step::after,
+  .marker,
+  .progress::after {
+    transition: none;
+  }
+}

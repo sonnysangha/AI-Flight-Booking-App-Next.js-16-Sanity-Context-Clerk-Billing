@@ -1,0 +1,25 @@
+{
+  "name": "@aerodesk/classify-conversations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "exports": {
+    ".": "./classifier.ts"
+  },
+  "scripts": {
+    "typecheck": "node ./node_modules/@typescript/native/lib/tsc.js --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "3.0.111",
+    "@sanity/client": "7.26.2",
+    "@sanity/context": "1.0.0",
+    "@sanity/functions": "1.6.8",
+    "ai": "6.0.258"
+  },
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@7.0.2",
+    "@types/node": "26.2.0",
+    "typescript": "6.0.3"
+  }
+}

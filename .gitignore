@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+.vercel/
+.next/
+dist/
+.build/
+.sanity/
+coverage/
+playwright-report/
+test-results/
+public/studio/static/
+*.tsbuildinfo
+*.log

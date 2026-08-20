@@ -1,0 +1,12 @@
+.agents/
+.claude/
+.env
+.env.*
+.next/
+.sanity/
+coverage/
+e2e/
+node_modules/
+playwright-report/
+test-results/
+*.log
